@@ -1,4 +1,4 @@
-/* Freefall: scroll engine for the Arin Vale portfolio.
+/* Freefall: scroll engine for the Darshil Gunjal portfolio.
    One requestAnimationFrame loop reads the scroll position and drives
    both films, the 3D type world and every section after it. */
 (() => {
@@ -182,40 +182,42 @@
   const WORLD = {
     fall: {
       back: [
-        ['Freefall', 'xl ghost'], ['trust the drop', 'serif'], ['Art direction', 'tag'], ['Let go', 'xl'],
-        ['the floor is a rumour', 'serif molten'], ['Gravity', 'l ghost molten'], ['Brand identity', 'tag'],
-        ['No net', 'xl molten'], ['deadline: yesterday', 'serif'], ['Motion design', 'tag'], ['Light', 'l ghost'],
+        ['Python', 'xl molten'], ['Neural Networks', 'serif'], ['SURAAG.AI', 'tag'], ['n8n Automation', 'l molten'],
+        ['RAG Pipelines', 'serif molten'], ['UI/UX Design', 'tag'], ['Autonomous Agents', 'tag'],
+        ['Zero to One', 'l molten'], ['Clean Architecture', 'serif'], ['Next.js & PyTorch', 'tag'], ['Production Intelligence', 'l ghost molten'],
       ],
-      front: [['Fall', 'xxl ghost'], ['Deeper', 'xxl ghost']],
+      front: [],
     },
     crowd: {
       back: [
-        ['make the logo bigger', 'serif ash'], ['Noise', 'xl ghost ash'], ['can it pop more?', 'serif ash'],
-        ['like theirs, but cheaper', 'serif ash'], ['Same', 'l ash'], ["we've always done it this way", 'serif ash'], ['safe', 'm ash'],
-        ['by friday?', 'serif ash'], ['Echo', 'l ghost ash'], ['does it have to be weird?', 'serif ash'], ['more blue', 'm ash'],
+        ['"too early for an internship?"', 'serif molten'], ['Shipped 3+ AI Products', 'tag'], ['"he is only in 1st year"', 'serif ash'],
+        ['Production Deployments', 'l molten'], ['Full-Stack AI Builder', 'tag'], ['"stick to textbooks"', 'serif ash'],
+        ['Autonomous Workflows', 'l ghost molten'], ['"why build so fast?"', 'serif ash'], ['n8n Automation Core', 'tag'],
+        ['Zero-to-One Mindset', 'serif molten'],
       ],
-      front: [['Noise', 'xxl ghost']],
+      front: [],
     },
     rise: {
       back: [
-        ['Stand up', 'xl ghost ember'], ['one of one', 'serif'], ['Glow', 'xl molten'], ['still burning', 'serif molten'],
-        ['Original', 'l ghost'], ['louder than the room', 'serif'], ['Unmistakable', 'l ember'],
+        ['Production Ready', 'xl molten'], ['scalable architectures', 'serif'], ['SURAAG.AI Platform', 'tag'],
+        ['Autonomous Workflows', 'serif molten'], ['OpsWeave & Avaran.AI', 'tag'], ['High-Velocity Execution', 'serif'],
+        ['Vibecoder & AI Engineer', 'l ember'],
       ],
       front: [],
     },
   };
   const LINES = [
-    ['Every idea begins as a fall.', 0.035, 0.17, -0.1],
-    ['No net, no brief. Just gravity and instinct.', 0.13, 0.27, 0.12],
-    ['You learn the shape of things on the way down.', 0.24, 0.38, -0.08],
-    ['Then the light gets louder.', 0.34, 0.47, 0.06],
-    ['And you land in the noise.', 0.485, 0.6, 0],
-    ['The noise clears. Something is still glowing.', 0.62, 0.74, 0],
-    ['Design is whatever is left standing.', 0.765, 0.88, 0],
+    ['Every breakthrough begins with a leap into the unknown.', 0.035, 0.17, -0.1],
+    ['Not just theory and textbooks. Real code, real systems.', 0.13, 0.27, 0.12],
+    ['You learn the most when you ship products to production.', 0.24, 0.38, -0.08],
+    ['Then the neural architectures lock into place.', 0.34, 0.47, 0.06],
+    ['And you cut straight through the industry noise.', 0.485, 0.6, 0],
+    ['The noise clears. Real software is still running.', 0.62, 0.74, 0],
+    ['Engineering is whatever proves itself in production.', 0.765, 0.88, 0],
   ];
   const CTAS = [
-    ['See the work', 'work', 'fall', -0.3], ['Start a project', 'contact', 'fall', 0.32],
-    ['See the work', 'work', 'rise', 0.3], ['Start a project', 'contact', 'rise', -0.28],
+    ['Explore work', 'work', 'fall', -0.3], ['Get in touch', 'contact', 'fall', 0.32],
+    ['Explore work', 'work', 'rise', 0.3], ['Get in touch', 'contact', 'rise', -0.28],
   ];
 
   const P = 900; // must match .world perspective
@@ -323,6 +325,7 @@
   const flashWord = $('.flash b');
   const flashEmber = $('.flash--ember');
   const shock = $('.shock');
+  const noiseExperience = $('#noiseExperience');
   const riseEls = $$('.rise span');
   const riseSeeds = riseEls.map((_, i) => ({
     x: (i - 1.5) * 0.5 + (rand() - 0.5) * 0.3, y: (rand() - 0.5) * 1.2, rx: (rand() - 0.5) * 160, ry: (rand() - 0.5) * 120,
@@ -479,6 +482,15 @@
       shock.style.opacity = f2((1 - shockT) * sstep(0, 0.06, shockT));
       shock.style.transform = `scale(${f2(lerp(0.12, 7.5, e))}, ${f2(lerp(0.12, 7.5, e) * 0.5)})`;
     } else shock.style.opacity = '0';
+
+    // recruiter impact & experience card during The Noise
+    if (noiseExperience) {
+      const expA = bell(p, 0.485, 0.575, 0.675);
+      noiseExperience.style.opacity = f2(expA);
+      noiseExperience.style.transform = `translate(-50%, -50%) translate3d(0, ${f1((1 - expA) * 36)}px, 0)`;
+      noiseExperience.style.pointerEvents = expA > 0.4 ? 'auto' : 'none';
+      noiseExperience.style.visibility = expA > 0.01 ? 'visible' : 'hidden';
+    }
 
     // R I S E assembles out of the depth, then tips back and away
     const rq = norm(p, 0.685, 0.8), ex = sstep(0.815, 0.865, p);
@@ -898,41 +910,29 @@
     setTimeout(() => { copyBtn.textContent = 'Copy email'; }, 2200);
   });
 
-  // Lisbon clock
+  // Pune clock
   const clock = $('#clock');
   const tick = () => {
-    try { clock.textContent = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Lisbon' }).format(new Date()); }
+    try { clock.textContent = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Kolkata' }).format(new Date()); }
     catch { clock.textContent = new Date().toTimeString().slice(0, 5); }
   };
   tick(); setInterval(tick, 15000);
 
-  // ---------- loader + enter ----------
-  const loader = $('#loader');
-  const loadPct = $('#loadPct'), loadFill = $('#loadFill');
+  // ---------- direct start (no sound by default) ----------
   $$('.hn').forEach((el, i) => { el.style.transitionDelay = `${0.25 + i * 0.055}s`; });
 
-  function enter(withSound) {
+  function startExperience() {
     if (S.entered) return;
     S.entered = true;
-    if (withSound) Sound.set(true);
-    loader.classList.add('is-out');
     document.body.classList.remove('is-locked');
     html.classList.add('is-entered');
     if (lenis) lenis.start();
     measure();
-    setTimeout(() => loader.remove(), 1300);
   }
-  $$('[data-enter]').forEach((b) => b.addEventListener('click', () => enter(b.dataset.enter === 'sound')));
+  startExperience();
 
-  fall.load(8, (r) => {
-    const v = Math.round(r * 100);
-    loadPct.textContent = v;
-    loadFill.style.height = v + '%';
-  }).then(() => {
+  fall.load(8).then(() => {
     portal.load(3);
-    loader.classList.add('is-ready');
-    const first = $('[data-enter="sound"]');
-    if (first && !S.entered) first.focus({ preventScroll: true });
   });
 
   // ---------- main loop ----------
